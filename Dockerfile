@@ -8,7 +8,7 @@ COPY web/ .
 RUN npm run build
 
 # Stage 2: Build Server
-FROM golang:1.26.1-alpine AS server-builder
+FROM golang:1.27.5-alpine AS server-builder
 ARG VERSION=development
 ARG COMMIT=unknown
 ARG BUILD_TIME=unknown

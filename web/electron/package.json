@@ -1,6 +1,6 @@
 {
   "name": "hound-desktop",
-  "version": "0.4.4",
+  "version": "0.4.5",
   "private": true,
   "main": "main.cjs",
   "dependencies": {
@@ -13,7 +13,7 @@
     "concurrently": "^10.0.5",
     "cross-env": "^10.1.0",
     "electron": "^43.4.1",
-    "electron-builder": "^26.15.3",
+    "electron-builder": "^26.18.0",
     "patch-package": "^8.0.1",
     "wait-on": "^9.1.0"
   },
