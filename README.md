@@ -60,8 +60,7 @@ Please help join the closed testing so we can get Hound published in the play st
 You can also install Android mobile and Android TV apps by sideloading the .apk in the Releases page. 
 
 ### iOS and tvOS
-iOS is available through TestFlight: https://testflight.apple.com/join/W2HWsaxZ
-tvOS is coming soon.
+iOS and tvOS (experimental) is available through TestFlight: https://testflight.apple.com/join/W2HWsaxZ
 
 # Installation
 
