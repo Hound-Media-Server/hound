@@ -78,6 +78,14 @@ func AdminMiddleware(c *gin.Context) {
 	c.Next()
 }
 
+func SessionOnlyMiddleware(c *gin.Context) {
+	if c.GetString("clientID") == "api" {
+		internal.ErrorResponse(c, fmt.Errorf("not allowed with api key: %w", internal.UnauthorizedError))
+		return
+	}
+	c.Next()
+}
+
 func CORSMiddleware(c *gin.Context) {
 	origin := c.Request.Header.Get("Origin")
 	if origin != "" {

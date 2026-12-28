@@ -26,23 +26,23 @@ func SetupRoutes(r *gin.Engine) {
 		Users Routes
 	*/
 	adminRoutes.GET("/users", GetUsersHandler)
-	adminRoutes.DELETE("/users/:id", DeleteUserHandler)
+	adminRoutes.DELETE("/users/:id", middlewares.SessionOnlyMiddleware, DeleteUserHandler)
 	adminRoutes.POST("/users", RegistrationHandler)
-	adminRoutes.POST("/users/:id/password", AdminResetPasswordHandler) // reset self/someone else's password
+	adminRoutes.POST("/users/:id/password", middlewares.SessionOnlyMiddleware, AdminResetPasswordHandler) // reset self/someone else's password
 
 	/*
 		Auth Routes
 	*/
 	publicRoutes.POST("/auth/login", LoginHandler)    // public
 	privateRoutes.POST("/auth/logout", LogoutHandler) // private (revokes own token)
-	privateRoutes.POST("/auth/password", ChangePasswordHandler)
+	privateRoutes.POST("/auth/password", middlewares.SessionOnlyMiddleware, ChangePasswordHandler)
 
 	/*
 		API Keys
 	*/
-	privateRoutes.GET("/api_keys", GetUserAPIKeysHandler)
-	privateRoutes.POST("/api_keys", CreateAPIKeyHandler)
-	privateRoutes.DELETE("/api_keys/:id", RevokeAPIKeyHandler)
+	privateRoutes.GET("/api_keys", middlewares.SessionOnlyMiddleware, GetUserAPIKeysHandler)
+	privateRoutes.POST("/api_keys", middlewares.SessionOnlyMiddleware, CreateAPIKeyHandler)
+	privateRoutes.DELETE("/api_keys/:id", middlewares.SessionOnlyMiddleware, RevokeAPIKeyHandler)
 
 	/*
 		General Routes

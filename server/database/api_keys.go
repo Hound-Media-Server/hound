@@ -67,18 +67,21 @@ func GetAPIKey(apiKey string) (*APIKey, error) {
 	return &record, nil
 }
 
-func RevokeAPIKey(keyID int64) error {
+func RevokeAPIKey(keyID, userID int64) error {
 	var record APIKey
-	_, err := databaseEngine.Table(apiKeysTable).Where("key_id = ?", keyID).Get(&record)
+	_, err := databaseEngine.Table(apiKeysTable).Where("key_id = ?", keyID).Where("user_id = ?", userID).Get(&record)
 	if err != nil {
 		return fmt.Errorf("query api key: %w", err)
 	}
 	cacheKey := fmt.Sprintf("api_key:%s", record.APIKey)
 	_ = DeleteCache(cacheKey)
 	now := time.Now()
-	_, err = databaseEngine.Table(apiKeysTable).Where("key_id = ?", keyID).Update(&APIKey{RevokedAt: &now})
+	affected, err := databaseEngine.Table(apiKeysTable).Where("key_id = ?", keyID).Where("user_id = ?", userID).Update(&APIKey{RevokedAt: &now})
 	if err != nil {
 		return fmt.Errorf("failed to delete api key record: %w", err)
+	}
+	if affected == 0 {
+		return fmt.Errorf("api key not found: %w", internal.NotFoundError)
 	}
 	return nil
 }
