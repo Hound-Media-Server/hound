@@ -26,6 +26,9 @@ func GetUsersHandler(c *gin.Context) {
 		internal.ErrorResponse(c, err)
 		return
 	}
+	for i := range users {
+		users[i].HashedPassword = ""
+	}
 	internal.SuccessResponse(c, users, 200)
 }
 

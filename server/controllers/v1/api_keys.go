@@ -101,7 +101,12 @@ func RevokeAPIKeyHandler(c *gin.Context) {
 		internal.ErrorResponse(c, fmt.Errorf("invalid key id: %w", internal.UnauthorizedError))
 		return
 	}
-	err = database.RevokeAPIKey(keyID)
+	userID, err := getUserIDFromContext(c)
+	if err != nil {
+		internal.ErrorResponse(c, err)
+		return
+	}
+	err = database.RevokeAPIKey(keyID, userID)
 	if err != nil {
 		internal.ErrorResponse(c, err)
 		return
